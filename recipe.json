@@ -1,0 +1,60 @@
+{
+  "id": "apick-site-search-cli",
+  "bin": "site-search-cli",
+  "title": "사이트 내부 검색 도구",
+  "description": "지정한 사이트 안에서 검색어와 관련된 페이지를 찾아 목록으로 보여 줍니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [
+    {
+      "name": "search",
+      "help": "검색어",
+      "required": true
+    },
+    {
+      "name": "count",
+      "help": "결과 수",
+      "default": "10"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/web_site_search",
+      "params": {
+        "url": "{input}",
+        "search": "{opt.search}",
+        "limit": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "사이트",
+      "path": [
+        "$input"
+      ]
+    },
+    {
+      "name": "제목",
+      "path": [
+        "title"
+      ]
+    },
+    {
+      "name": "주소",
+      "path": [
+        "url"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "results",
+      "urls"
+    ]
+  }
+}

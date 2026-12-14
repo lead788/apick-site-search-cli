@@ -1,0 +1,25 @@
+{
+  "name": "apick-site-search-cli",
+  "version": "1.0.0",
+  "description": "사이트 내부 검색 도구 — 지정한 사이트 안에서 검색어와 관련된 페이지를 찾아 목록으로 보여 줍니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "site-search-cli": "bin/site-search-cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/site-search-cli.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "search",
+    "web"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

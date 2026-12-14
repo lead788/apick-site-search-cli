@@ -1,0 +1,41 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "https://docs.example.com"
+  ],
+  "sampleOptions": {
+    "search": "인증"
+  },
+  "mock": {
+    "/rest/web_site_search": {
+      "results": [
+        {
+          "title": "인증 가이드",
+          "url": "https://docs.example.com/auth"
+        }
+      ],
+      "cost": 20
+    }
+  },
+  "expect": {
+    "제목": "인증 가이드"
+  },
+  "expectedRows": [
+    {
+      "입력값": "https://docs.example.com",
+      "사이트": "https://docs.example.com/",
+      "제목": "인증 가이드",
+      "주소": "https://docs.example.com/auth",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/web_site_search"
+  ],
+  "expectedFirstParams": {
+    "url": "https://docs.example.com/",
+    "search": "인증",
+    "limit": "10"
+  }
+}
